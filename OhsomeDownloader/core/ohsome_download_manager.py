@@ -18,7 +18,17 @@ class OhsomeDownloadManager:
     def __init__(self):
         self._request_counter = 0
 
-    def fetch_data(self, api_key):
+    def construct_request_body(
+        self,
+        extent: list = [8.622, 49.380, 8.802, 49.440],
+    ):
+        request_body = {
+            "aoi": extent,
+            "clip": True,
+        }
+        return request_body
+
+    def fetch_data(self, request_body, api_key):
         complete_url = f"{self.OHSOME_BASE_URL}/{self.OHSOME_EXTRACTION_ENDPOINT}"
 
         request = QNetworkRequest(QUrl(complete_url))
