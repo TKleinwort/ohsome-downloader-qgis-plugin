@@ -1,4 +1,3 @@
-
 # Ohsome Downloader
 
 Ohsome Downloader is a QGIS plugin that lets you quickly extract OpenStreetMap (OSM) data for a given point in time, area of interest and filter, and add it directly to your QGIS project via the [ohsome API](https://docs.ohsome.org/ohsome-api/v1/). In the future the setting of time intervals will be integrated.
@@ -13,6 +12,19 @@ The plugin gives you user-friendly access to the ohsome API, so you can analyse 
 - Define the **area of interest** with an extent widget
 - Filter OSM features with an **ohsome filter** by choosing a topic 
 - Add the downloaded data directly as a layer to your QGIS project
+
+## Documentation
+
+| Field | What to enter |
+|-------|---------------|
+| **API key** | Your personal ohsome API key. It is required for every request and is free. Sign up at [account.heigit.org](https://account.heigit.org) and paste the key into the plugin dialog. |
+| **Date** | The point in time for which the OSM data is extracted. For now the default is set to latest, which is displayed in the UI. |
+| **Extent** | The area of interest. Only OSM data inside this extent is downloaded. |
+| **Topic** | A predefined set of filters (e.g. healthcare, transport), so you don't have to write a filter yourself. |
+
+Tip: Large extents combined with broad filters can take a long time or exceed your quota. Start small.
+
+More details: [ohsome API documentation](https://docs.ohsome.org/ohsome-api/v2-rc/)
 
 ## Requirements
 
@@ -38,7 +50,7 @@ The plugin gives you user-friendly access to the ohsome API, so you can analyse 
 
 ### Usage
 
-1. Generate a [free Standard API key](https://api.heigit.org/)
+1. Generate a [free Standard API key](https://account.heigit.org)
 2. Open the plugin via the toolbar icon or the `Plugins` menu
 3. Insert your API key, choose a date, set the extent and choose the topic to select a ohsome filter
 4. Click `Download`
