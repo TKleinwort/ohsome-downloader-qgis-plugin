@@ -1,28 +1,69 @@
-# QGIS Minimalist Plugin Skeleton
 
-In various QGIS plugin tutorials you are told to use _Plugin Builder_ tool to create a skeleton for your plugin.
-It is surely helpful as it helps you kickstart your plugin with stuff like UI designer file, auto tests, docs, i18n, scripts and so on.
+# Ohsome Downloader
 
-This QGIS plugin is the complete opposite of a plugin built with _Plugin Builder_: it is a plugin skeleton cut down
-to the bare minimum that still results in a valid QGIS plugin. It consists of two files only: a text file with metadata and a Python file with a bit of code.
+Ohsome Downloader is a QGIS plugin that lets you quickly extract OpenStreetMap (OSM) data for a given point in time, area of interest and filter, and add it directly to your QGIS project via the [ohsome API](https://docs.ohsome.org/ohsome-api/v1/). In the future the setting of time intervals will be integrated.
 
-## Why?
+## Why is it useful?
 
-For educational purposes, it is useful to understand how a very basic plugin could look like.
+The plugin gives you user-friendly access to the ohsome API, so you can analyse the development of OSM data without writing any requests by hand. Insert your API Key, choose a date, an extent and a filter, and the result is loaded as a layer into your project.
 
-For practical reasons, it is sometimes useful to create a single purpose plugin with the least amount of extra bells and whistles,
-so the code that actually does something is not hidden among generated boilerplate code.
+## Features
 
-## How to use it?
+- Select the **date** for which the OSM data should be extracted
+- Define the **area of interest** with an extent widget
+- Filter OSM features with an **ohsome filter** by choosing a topic 
+- Add the downloaded data directly as a layer to your QGIS project
 
-1. Create a new python plugin directory
-  * e.g. Linux ```~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/minimal```
-  * e.g. Windows ```C:\Users\USER\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins\minimal```
-  * e.g. macOS ```~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/minimal```
-2. Copy ```metadata.txt``` and ```__init__.py``` to that directory
-3. Start QGIS and enable the plugin (menu Plugins > Manager and Install Plugins...)
+## Requirements
 
-Now you should see a "Go!" button in your "Plugins" toolbar (make sure it is enabled in menu Settings > Toolbars > Plugins).
+- QGIS 4.0 or newer
+- An internet connection (the plugin sends requests to the ohsome API)
+- HeiGIT free Standard API key
 
-The next step is to change the metadata (e.g. plugin title and description) in ```metadata.txt``` and
-start adding your own code to ```__init__.py```. Have fun!
+## How do I get started?
+
+### Installation
+
+**From the QGIS Plugin Manager** (once published):
+
+1. In QGIS, open `Plugins` → `Manage and Install Plugins…`
+2. Search for **Ohsome Downloader**
+3. Click `Install Plugin`
+
+**From source:**
+
+1. Clone this repository:
+2. Copy (or link) the `OhsomeDownloader` folder into your active QGIS plugin directory
+3. Restart QGIS and enable the plugin in the Plugin Manager
+
+### Usage
+
+1. Generate a [free Standard API key](https://api.heigit.org/)
+2. Open the plugin via the toolbar icon or the `Plugins` menu
+3. Insert your API key, choose a date, set the extent and choose the topic to select a ohsome filter
+4. Click `Download`
+5. The extracted data is added to your project as a new layer
+
+## Where do I get help?
+
+- Questions about the ohsome API or this plugin: ohsome@heigit.org
+- Bugs and feature requests: please open an [issue](https://github.com/TKleinwort/ohsome-downloader-qgis-plugin/issues)
+- API documentation: https://docs.ohsome.org
+
+## Who maintains it?
+
+Ohsome Downloader is maintained by Technical Innovation Team, HeiGIT.
+
+## Contributing
+
+Contributions are welcome. Please open an issue to discuss larger changes first. Code is checked with [Ruff](https://docs.astral.sh/ruff/), so please run `ruff format` and `ruff check` before opening a pull request.
+
+## License
+
+This project is published under the GPL v2 license, see LICENSE for details.
+
+By using this plugin, you also agree to the [terms and conditions](https://account.heigit.org/info/tos) of ohsome.
+
+## Acknowledgements
+
+Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), provided via the [ohsome API](https://docs.ohsome.org) by [HeiGIT](https://heigit.org).
