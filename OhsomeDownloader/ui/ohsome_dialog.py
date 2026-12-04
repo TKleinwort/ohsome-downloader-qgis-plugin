@@ -18,8 +18,6 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.get_topics()
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
-        self.DateEdit.setDate(QDate.currentDate())
-        self.DateEdit.setMaximumDate(QDate.currentDate())
         self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
         self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
         self.ExtentWidget.setCurrentExtent(
