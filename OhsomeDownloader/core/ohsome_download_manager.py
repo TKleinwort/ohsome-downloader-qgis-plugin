@@ -28,10 +28,10 @@ class OhsomeDownloadManager:
         return self._parse_temporal_extent_body(json.loads(content))
 
     def _parse_temporal_extent_body(self, payload: dict):
-            extent = payload["temporalExtent"]
-            start = extent["start"]
-            end = extent["end"]
-            return start, end
+        extent = payload["temporalExtent"]
+        start = extent["start"]
+        end = extent["end"]
+        return start, end
 
     def request_topics(self):
         complete_topic_url = f"{self.OHSOME_QUALITY_BASE_URL}/{self.OHSOME_TOPICS_ENDPOINT}"
