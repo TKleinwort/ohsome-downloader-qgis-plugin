@@ -64,7 +64,8 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         inserted_extent = self.get_extent()
         inserted_ohsome_filter = self.ComboBoxTopic.currentData()
         topic_name = self.ComboBoxTopic.currentText()
-        time_value_selection = self.DateEdit.date().toString("yyyy-MM-dd")
+        latest_date = self.manager.request_temporal_extent()
+        time_value_selection =  latest_date.split("T")[0]
         try:
             request_body = self.manager.construct_request_body(
                 ohsome_filter=inserted_ohsome_filter,
