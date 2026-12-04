@@ -15,11 +15,10 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.setupUi(self)
         self.iface = iface
         self.manager = OhsomeDownloadManager()
+        self.latest_timestamp = None
         self.get_topics()
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
-        self.DateEdit.setDate(QDate.currentDate())
-        self.DateEdit.setMaximumDate(QDate.currentDate())
         self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
         self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
         self.ExtentWidget.setCurrentExtent(
@@ -64,7 +63,7 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         inserted_extent = self.get_extent()
         inserted_ohsome_filter = self.ComboBoxTopic.currentData()
         topic_name = self.ComboBoxTopic.currentText()
-        time_value_selection = self.DateEdit.date().toString("yyyy-MM-dd")
+        time_value_selection = self.latest_timestamp.split("T")[0]
         try:
             request_body = self.manager.construct_request_body(
                 ohsome_filter=inserted_ohsome_filter,
@@ -78,3 +77,12 @@ class OhsomeDialog(QDialog, FORM_CLASS):
             QgsProject.instance().addMapLayer(layer)
         except Exception as exc:
             self.iface.messageBar().pushCritical("ohsome", str(exc))
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.show_latest_snapshot()
+
+    def show_latest_snapshot(self):
+        _, end = self.manager.request_temporal_extent()
+        self.latest_timestamp = end
+        self.LabelSnapshot.setText(f"Snapshot: latest ({end})")
