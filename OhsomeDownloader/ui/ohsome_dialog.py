@@ -55,26 +55,38 @@ class OhsomeDialog(QDialog, FORM_CLASS):
     def get_extent(self):
         extent = self.ExtentWidget.outputExtent()
         if extent.isNull() or extent.isEmpty():
-            raise ValueError("Please select a correct Extent!")
+            raise ValueError("Please select a correct Extent.")
         return [extent.xMinimum(), extent.yMinimum(), extent.xMaximum(), extent.yMaximum()]
 
     def pushed_download(self):
-        api_key_entry = self.LineEditApiKey.text().strip()
-        QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
-        inserted_extent = self.get_extent()
-        inserted_ohsome_filter = self.ComboBoxTopic.currentData()
-        topic_name = self.ComboBoxTopic.currentText()
-        time_value_selection = self.DateEdit.date().toString("yyyy-MM-dd")
         try:
+            api_key_entry = self.LineEditApiKey.text().strip()
+            if not api_key_entry:
+                raise ValueError("Please enter your valid ohsome API key.")
+            QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
+
+            selected_extent = self.get_extent()
+            selected_ohsome_filter = self.ComboBoxTopic.currentData()
+            if not selected_ohsome_filter:
+                raise ValueError("Please select a ohsome filter.")
+            selected_time_value = self.DateEdit.date().toString("yyyy-MM-dd")
+            if not selected_time_value:
+                raise ValueError("Please select a snapshot date.")
+
             request_body = self.manager.construct_request_body(
-                ohsome_filter=inserted_ohsome_filter,
-                time_value=time_value_selection,
-                extent=inserted_extent,
+                ohsome_filter=selected_ohsome_filter,
+                time_value=selected_time_value,
+                extent=selected_extent,
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
+
+            topic_name = self.ComboBoxTopic.currentText()
             layer = self.manager.reply_to_layer(
-                data, layer_name=f"{topic_name} ({time_value_selection})"
+                data, layer_name=f"{topic_name} ({selected_time_value})"
             )
             QgsProject.instance().addMapLayer(layer)
+
+        except ValueError as exc:
+            self.iface.messageBar().pushWarning("Ohsome Downloader", str(exc))
         except Exception as exc:
-            self.iface.messageBar().pushCritical("ohsome", str(exc))
+            self.iface.messageBar().pushCritical("Ohsome Downloader", str(exc))

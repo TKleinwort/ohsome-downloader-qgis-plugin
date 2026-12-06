@@ -6,7 +6,7 @@ from osgeo import gdal
 
 
 class OhsomeDownloadManager:
-    OHSOME_BASE_URL = "https://api.heigit.org/ohsome-api/v2-rc"
+    OHSOME_BASE_URL = "https://api.heigit.org/ohsome-api/v2"
     OHSOME_EXTRACTION_ENDPOINT = "extraction/features.parquet"
     OHSOME_QUALITY_BASE_URL = "https://api.heigit.org/ohsome-quality-api/v2"
     OHSOME_TOPICS_ENDPOINT = "metadata/topics"
@@ -41,9 +41,9 @@ class OhsomeDownloadManager:
 
     def construct_request_body(
         self,
-        ohsome_filter: str = "building=* and building!=no and geometry:polygon",
-        time_value: str = "latest",
-        extent: list = [8.622, 49.380, 8.802, 49.440],
+        ohsome_filter: str,
+        time_value: str,
+        extent: list,
     ):
         request_body = {
             "aoi": extent,
@@ -65,8 +65,9 @@ class OhsomeDownloadManager:
         payload = json.dumps(request_body).encode("utf-8")
 
         blocking_request = QgsBlockingNetworkRequest()
-        blocking_request.post(request, payload)
-
+        error = blocking_request.post(request, payload)
+        if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
+            raise RuntimeError(f"Download failed: {blocking_request.errorMessage()}")
         return bytes(blocking_request.reply().content())
 
     def reply_to_layer(self, reply_data, layer_name):
