@@ -7,3 +7,5 @@ version=0.1
 author=HeiGIT gGmbH
 email=ohsome@heigit.org
 repository=https://github.com/TKleinwort/ohsome-downloader-qgis-plugin
+tracker=https://github.com/TKleinwort/ohsome-downloader-qgis-plugin/issues
+
