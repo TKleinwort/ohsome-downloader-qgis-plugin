@@ -2,6 +2,9 @@
 name = "ohsome-downloader"
 version = "0.1.0"
 
+[tool.qgis-plugin-ci]
+plugin_path = "OhsomeDownloader"
+
 [tool.ruff]
 exclude = ["*UI.py"]
 line-length = 100
