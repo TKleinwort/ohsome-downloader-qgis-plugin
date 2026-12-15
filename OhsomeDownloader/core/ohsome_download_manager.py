@@ -37,7 +37,7 @@ class OhsomeDownloadManager:
 
         request.setRawHeader(b"authorization", api_key.encode("utf-8"))
 
-        payload = json.dumps(self.HARDCODE_BODY).encode("utf-8")
+        payload = json.dumps(request_body).encode("utf-8")
 
         blocking_request = QgsBlockingNetworkRequest()
         blocking_request.post(request, payload)
