@@ -24,6 +24,8 @@ class OhsomeDownloadManager:
     ):
         request_body = {
             "aoi": extent,
+            "filter": "building=* and building!=no and geometry:polygon",
+            "time": "latest",
             "clip": True,
         }
         return request_body
