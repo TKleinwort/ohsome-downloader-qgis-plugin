@@ -1,7 +1,7 @@
 import os
 from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog
-from qgis.core import QgsProject, QgsSettings
+from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsSettings
 from ..core.ohsome_download_manager import OhsomeDownloadManager
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "ohsome_dialog.ui"))
@@ -15,14 +15,31 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.manager = OhsomeDownloadManager()
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
+        self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
+        self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
+        self.ExtentWidget.setCurrentExtent(
+            self.iface.mapCanvas().extent(),
+            self.iface.mapCanvas().mapSettings().destinationCrs(),
+        )
+
         self.PushButtonDownload.clicked.connect(self.pushed_download)
         self.PushButtonClose.clicked.connect(self.close)
+
+    def get_extent(self):
+        extent = self.ExtentWidget.outputExtent()
+        if extent.isNull() or extent.isEmpty():
+            raise ValueError("Please select a correct Extent!")
+        return [extent.xMinimum(), extent.yMinimum(), extent.xMaximum(), extent.yMaximum()]
 
     def pushed_download(self):
         api_key_entry = self.LineEditApiKey.text().strip() or None
         QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
+        inserted_extent = self.get_extent()
         try:
-            data = self.manager.fetch_data(api_key=api_key_entry)
+            request_body = self.manager.construct_request_body(
+                extent=inserted_extent,
+            )
+            data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
             layer = self.manager.reply_to_layer(data, "ohsome_buildings_heidelberg")
             QgsProject.instance().addMapLayer(layer)
         except Exception as exc:
