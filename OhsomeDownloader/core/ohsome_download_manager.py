@@ -8,6 +8,9 @@ from osgeo import gdal
 class OhsomeDownloadManager:
     OHSOME_BASE_URL = "https://api.heigit.org/ohsome-api/v2-rc"
     OHSOME_EXTRACTION_ENDPOINT = "extraction/features.parquet"
+    OHSOME_QUALITY_BASE_URL = "https://api.heigit.org/ohsome-quality-api/v2"
+    OHSOME_TOPICS_ENDPOINT = "metadata/topics"
+
     HARDCODE_BODY = {
         "aoi": [8.622, 49.380, 8.802, 49.440],
         "filter": "building=* and building!=no and geometry:polygon",
