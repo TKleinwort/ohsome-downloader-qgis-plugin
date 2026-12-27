@@ -49,11 +49,12 @@ class OhsomeDownloadManager:
 
     def construct_request_body(
         self,
-        extent: list = [8.622, 49.380, 8.802, 49.440],
+        extent: list,
+        ohsome_topic: str,
     ):
         request_body = {
             "aoi": extent,
-            "filter": "building=* and building!=no and geometry:polygon",
+            "filter": ohsome_topic,
             "time": "latest",
             "clip": True,
         }
