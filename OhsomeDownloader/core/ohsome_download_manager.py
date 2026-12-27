@@ -44,7 +44,7 @@ class OhsomeDownloadManager:
                 "filter": " ".join(topic["filter"].split()),
             }
             for key, topic in payload["result"].items()
-            if key != "Custom Topic"
+            if key != "custom-topic"
         }
 
     def construct_request_body(
