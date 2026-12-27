@@ -36,6 +36,17 @@ class OhsomeDownloadManager:
         content = bytes(blocking_request.reply().content())
         return self._parse_topics_body(json.loads(content))
 
+    def _parse_topics_body(self, payload: dict):
+        return {
+            key: {
+                "name": topic["name"],
+                "description": topic["description"],
+                "filter": " ".join(topic["filter"].split()),
+            }
+            for key, topic in payload["result"].items()
+            if key != "Custom Topic"
+        }
+
     def construct_request_body(
         self,
         extent: list = [8.622, 49.380, 8.802, 49.440],
