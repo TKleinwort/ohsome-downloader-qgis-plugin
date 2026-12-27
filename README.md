@@ -1,6 +1,6 @@
 # Ohsome Downloader
 
-Ohsome Downloader is a QGIS plugin that lets you quickly extract OpenStreetMap (OSM) data for a given point in time, area of interest and filter, and add it directly to your QGIS project via the [ohsome API](https://docs.ohsome.org/ohsome-api/v1/). In the future the setting of time intervals will be integrated.
+Ohsome Downloader is a QGIS plugin that lets you quickly extract OpenStreetMap (OSM) data for a given point in time, area of interest and filter, and add it directly to your QGIS project via the [ohsome API](https://docs.ohsome.org/ohsome-api/v1/). In the future the customization of the snapshot and later the customization of time intervals will be integrated.
 
 ## Why is it useful?
 
@@ -8,9 +8,9 @@ The plugin gives you user-friendly access to the ohsome API, so you can analyse 
 
 ## Features
 
-- Select the **date** for which the OSM data should be extracted
 - Define the **area of interest** with an extent widget
-- Filter OSM features with an **ohsome filter** by choosing a topic 
+- Filter OSM features with an **ohsome topic**
+- Uses **latest** possible date to extract the data (will be customizable in future)
 - Add the downloaded data directly as a layer to your QGIS project
 
 ## Documentation
@@ -18,13 +18,13 @@ The plugin gives you user-friendly access to the ohsome API, so you can analyse 
 | Field | What to enter |
 |-------|---------------|
 | **API key** | Your personal ohsome API key. It is required for every request and is free. Sign up at [account.heigit.org](https://account.heigit.org) and paste the key into the plugin dialog. |
-| **Date** | The point in time for which the OSM data is extracted. For now the default is set to latest, which is displayed in the UI. |
 | **Extent** | The area of interest. Only OSM data inside this extent is downloaded. |
 | **Topic** | A predefined set of filters (e.g. healthcare, transport), so you don't have to write a filter yourself. |
+| **Date** | The point in time for which the OSM data is extracted. For now the default is set to latest, which is displayed in the UI. |
 
-Tip: Large extents combined with broad filters can take a long time or exceed your quota. Start small.
+Tip: Large extents combined with broad filters can take a long time or exceed your quota.
 
-More details: [ohsome API documentation](https://docs.ohsome.org/ohsome-api/v2-rc/)
+More details: [ohsome API documentation](https://docs.ohsome.org/ohsome-api/v2-rc/) or [Swagger ohsome-api](https://api.heigit.org/docs/?urls.primaryName=ohsome+API)
 
 ## Requirements
 
