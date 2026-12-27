@@ -60,12 +60,15 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         api_key_entry = self.LineEditApiKey.text().strip() or None
         QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
         inserted_extent = self.get_extent()
+        choosen_ohsome_topic = self.ComboBoxTopic.currentData()
+        topic_name = self.ComboBoxTopic.currentText()
         try:
             request_body = self.manager.construct_request_body(
                 extent=inserted_extent,
+                ohsome_topic=choosen_ohsome_topic,
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
-            layer = self.manager.reply_to_layer(data, "ohsome_buildings_heidelberg")
+            layer = self.manager.reply_to_layer(data, layer_name=f"{topic_name}")
             QgsProject.instance().addMapLayer(layer)
         except Exception as exc:
             self.iface.messageBar().pushCritical("ohsome", str(exc))
