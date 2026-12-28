@@ -15,9 +15,12 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.setupUi(self)
         self.iface = iface
         self.manager = OhsomeDownloadManager()
+        self.latest_timestamp = None
+        self.show_latest_timestamp()
         self.get_topics()
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
+        self.LabelLatestTimestamp.setText(f"Snapshot: latest timestamp is {self.latest_timestamp}")
         self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
         self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
         self.ExtentWidget.setCurrentExtent(
@@ -27,6 +30,14 @@ class OhsomeDialog(QDialog, FORM_CLASS):
 
         self.PushButtonDownload.clicked.connect(self.pushed_download)
         self.PushButtonClose.clicked.connect(self.close)
+
+    def show_latest_timestamp(self):
+        try:
+            self.latest_timestamp = self.manager.request_temporal_extent()
+        except RuntimeError as error:
+            self.label_latest_timestamp.setText("Latest data: unavailable")
+            self.iface.messageBar().pushWarning("Ohsome Downloader", str(error))
+            return
 
     def get_topics(self):
         settings = QgsSettings()
