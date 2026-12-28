@@ -34,6 +34,11 @@ class OhsomeDownloadManager:
         content = bytes(blocking_request.reply().content())
         return self._parse_temporal_extent_body(json.loads(content))
 
+    def _parse_temporal_extent(self, payload: dict):
+        extent = payload["temporalExtent"]
+        latest = extent["end"]
+        return latest
+
     def request_topics(self):
         complete_topic_url = f"{self.OHSOME_QUALITY_BASE_URL}/{self.OHSOME_TOPICS_ENDPOINT}"
 
