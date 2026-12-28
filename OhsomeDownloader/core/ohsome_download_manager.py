@@ -32,7 +32,7 @@ class OhsomeDownloadManager:
             raise RuntimeError(f"Temporal extent request failed: {blocking_request.errorMessage()}")
 
         content = bytes(blocking_request.reply().content())
-        return self._parse_temporal_extent_body(json.loads(content))
+        return self._parse_temporal_extent(json.loads(content))
 
     def _parse_temporal_extent(self, payload: dict):
         extent = payload["temporalExtent"]
