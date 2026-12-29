@@ -66,24 +66,33 @@ class OhsomeDialog(QDialog, FORM_CLASS):
     def get_extent(self):
         extent = self.ExtentWidget.outputExtent()
         if extent.isNull() or extent.isEmpty():
-            raise ValueError("Please select a correct Extent!")
+            raise ValueError("Please select a valid Extent!")
         return [extent.xMinimum(), extent.yMinimum(), extent.xMaximum(), extent.yMaximum()]
 
     def pushed_download(self):
-        api_key_entry = self.LineEditApiKey.text().strip() or None
-        QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
-        selected_extent = self.get_extent()
-        selected_topic = self.ComboBoxTopic.currentData()
-        topic_name = self.ComboBoxTopic.currentText()
-        latest = self.latest_timestamp
         try:
+            api_key_entry = self.LineEditApiKey.text().strip()
+            if not api_key_entry:
+                raise ValueError("Please enter a valid ohsome API key!")
+            QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
+
+            selected_extent = self.get_extent()
+            selected_topic = self.ComboBoxTopic.currentData()
+            if not selected_topic:
+                raise ValueError("Please select a ohsome topic!")
+
+            latest = self.latest_timestamp
+
             request_body = self.manager.construct_request_body(
                 extent=selected_extent, ohsome_topic=selected_topic, timestamp=latest
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
+
+            topic_name = self.ComboBoxTopic.currentText()
             layer = self.manager.reply_to_layer(
                 data, layer_name=f"{topic_name} ({latest.split('T')[0]})"
             )
             QgsProject.instance().addMapLayer(layer)
-        except Exception as exc:
+
+        except ValueError as exc:
             self.iface.messageBar().pushCritical("ohsome", str(exc))
