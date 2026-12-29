@@ -75,10 +75,12 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         inserted_extent = self.get_extent()
         choosen_ohsome_topic = self.ComboBoxTopic.currentData()
         topic_name = self.ComboBoxTopic.currentText()
+        latest = self.latest_timestamp
         try:
             request_body = self.manager.construct_request_body(
                 extent=inserted_extent,
                 ohsome_topic=choosen_ohsome_topic,
+                timestamp= latest
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
             layer = self.manager.reply_to_layer(data, layer_name=f"{topic_name}")

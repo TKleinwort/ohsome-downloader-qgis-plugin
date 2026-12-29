@@ -69,11 +69,12 @@ class OhsomeDownloadManager:
         self,
         extent: list,
         ohsome_topic: str,
+        timestamp: str,
     ):
         request_body = {
             "aoi": extent,
             "filter": ohsome_topic,
-            "time": "latest",
+            "time": timestamp,
             "clip": True,
         }
         return request_body
