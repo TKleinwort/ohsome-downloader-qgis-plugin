@@ -6,7 +6,7 @@ from osgeo import gdal
 
 
 class OhsomeDownloadManager:
-    OHSOME_BASE_URL = "https://api.heigit.org/ohsome-api/v2-rc"
+    OHSOME_BASE_URL = "https://api.heigit.org/ohsome-api/v2"
     OHSOME_EXTRACTION_ENDPOINT = "extraction/features.parquet"
     OHSOME_QUALITY_BASE_URL = "https://api.heigit.org/ohsome-quality-api/v2"
     OHSOME_TOPICS_ENDPOINT = "metadata/topics"
