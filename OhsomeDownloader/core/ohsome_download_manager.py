@@ -12,13 +12,6 @@ class OhsomeDownloadManager:
     OHSOME_TOPICS_ENDPOINT = "metadata/topics"
     OHSOME_TEMPORAL_ENDPOINT = "https://api.heigit.org/ohsome-api/v2/metadata"
 
-    HARDCODE_BODY = {
-        "aoi": [8.622, 49.380, 8.802, 49.440],
-        "filter": "building=* and building!=no and geometry:polygon",
-        "time": "latest",
-        "clip": True,
-    }
-
     def __init__(self):
         self._request_counter = 0
 
