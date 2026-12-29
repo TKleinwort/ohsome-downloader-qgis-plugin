@@ -35,6 +35,20 @@
     </widget>
    </item>
    <item>
+    <widget class="QLabel" name="LabelLatestTimestamp">
+     <property name="text">
+      <string>TextLabel</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QComboBox" name="ComboBoxTopic">
+     <property name="placeholderText">
+      <string>Select the Ohsome Topic here ...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QPushButton" name="PushButtonDownload">
      <property name="text">
       <string>Download</string>

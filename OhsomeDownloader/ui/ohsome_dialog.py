@@ -1,7 +1,9 @@
 import os
+import json
 from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog
 from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsSettings
+from qgis.PyQt.QtCore import QDate, Qt
 from ..core.ohsome_download_manager import OhsomeDownloadManager
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "ohsome_dialog.ui"))
@@ -13,8 +15,14 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.setupUi(self)
         self.iface = iface
         self.manager = OhsomeDownloadManager()
+        self.latest_timestamp = None
+        self.show_latest_timestamp()
+        self.get_topics()
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
+        self.LabelLatestTimestamp.setText(
+            f"Snapshot: latest timestamp is {self.latest_timestamp.replace('T', ' ').replace('Z', ' UTC')}"
+        )
         self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
         self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
         self.ExtentWidget.setCurrentExtent(
@@ -24,6 +32,36 @@ class OhsomeDialog(QDialog, FORM_CLASS):
 
         self.PushButtonDownload.clicked.connect(self.pushed_download)
         self.PushButtonClose.clicked.connect(self.close)
+
+    def show_latest_timestamp(self):
+        try:
+            self.latest_timestamp = self.manager.request_temporal_extent()
+        except RuntimeError as error:
+            self.label_latest_timestamp.setText("Latest data: unavailable")
+            self.iface.messageBar().pushWarning("Ohsome Downloader", str(error))
+            return
+
+    def get_topics(self):
+        settings = QgsSettings()
+        today = QDate.currentDate().toString(Qt.DateFormat.ISODate)
+
+        if settings.value("ohsome/topics_date", "") != today:
+            try:
+                topics = self.manager.request_topics()
+                settings.setValue("ohsome/topics", json.dumps(topics))
+                settings.setValue("ohsome/topics_date", today)
+            except RuntimeError:
+                pass
+
+        topics = json.loads(settings.value("ohsome/topics", "{}"))
+        self.ComboBoxTopic.clear()
+        for topic in sorted(topics.values(), key=lambda t: t["name"]):
+            self.ComboBoxTopic.addItem(topic["name"], topic["filter"])
+            self.ComboBoxTopic.setItemData(
+                self.ComboBoxTopic.count() - 1,
+                topic["description"],
+                Qt.ItemDataRole.ToolTipRole,
+            )
 
     def get_extent(self):
         extent = self.ExtentWidget.outputExtent()
@@ -35,12 +73,17 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         api_key_entry = self.LineEditApiKey.text().strip() or None
         QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
         inserted_extent = self.get_extent()
+        choosen_ohsome_topic = self.ComboBoxTopic.currentData()
+        topic_name = self.ComboBoxTopic.currentText()
+        latest = self.latest_timestamp
         try:
             request_body = self.manager.construct_request_body(
-                extent=inserted_extent,
+                extent=inserted_extent, ohsome_topic=choosen_ohsome_topic, timestamp=latest
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
-            layer = self.manager.reply_to_layer(data, "ohsome_buildings_heidelberg")
+            layer = self.manager.reply_to_layer(
+                data, layer_name=f"{topic_name} ({latest.split('T')[0]})"
+            )
             QgsProject.instance().addMapLayer(layer)
         except Exception as exc:
             self.iface.messageBar().pushCritical("ohsome", str(exc))
