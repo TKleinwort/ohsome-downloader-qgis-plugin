@@ -87,7 +87,7 @@ class OhsomeDownloadManager:
         error = blocking_request.post(request, payload)
         if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
             raise RuntimeError(f"Download failed: {blocking_request.errorMessage()}")
-        
+
         return bytes(blocking_request.reply().content())
 
     def reply_to_layer(self, reply_data, layer_name):
