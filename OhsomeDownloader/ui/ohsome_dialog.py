@@ -72,13 +72,13 @@ class OhsomeDialog(QDialog, FORM_CLASS):
     def pushed_download(self):
         api_key_entry = self.LineEditApiKey.text().strip() or None
         QgsSettings().setValue("ohsome/api_key", api_key_entry or "")
-        inserted_extent = self.get_extent()
-        choosen_ohsome_topic = self.ComboBoxTopic.currentData()
+        selected_extent = self.get_extent()
+        selected_topic = self.ComboBoxTopic.currentData()
         topic_name = self.ComboBoxTopic.currentText()
         latest = self.latest_timestamp
         try:
             request_body = self.manager.construct_request_body(
-                extent=inserted_extent, ohsome_topic=choosen_ohsome_topic, timestamp=latest
+                extent=selected_extent, ohsome_topic=selected_topic, timestamp=latest
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
             layer = self.manager.reply_to_layer(
