@@ -81,7 +81,9 @@ class OhsomeDialog(QDialog, FORM_CLASS):
                 extent=inserted_extent, ohsome_topic=choosen_ohsome_topic, timestamp=latest
             )
             data = self.manager.fetch_data(request_body=request_body, api_key=api_key_entry)
-            layer = self.manager.reply_to_layer(data, layer_name=f"{topic_name}")
+            layer = self.manager.reply_to_layer(
+                data, layer_name=f"{topic_name} ({latest.split('T')[0]})"
+            )
             QgsProject.instance().addMapLayer(layer)
         except Exception as exc:
             self.iface.messageBar().pushCritical("ohsome", str(exc))
