@@ -35,6 +35,21 @@
     </widget>
    </item>
    <item>
+    <widget class="QComboBox" name="ComboBoxTopic">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>100</y>
+       <width>311</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Select the Ohsome Topic here ...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QPushButton" name="PushButtonDownload">
      <property name="text">
       <string>Download</string>
