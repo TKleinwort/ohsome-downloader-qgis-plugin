@@ -11,6 +11,7 @@ from ..core.ohsome_download_manager import OhsomeDownloadManager
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "ohsome_dialog.ui"))
 logo_path = Path(__file__).resolve().parent.parent / "resources" / "img" / "ohsome-logo.svg"
 
+
 class OhsomeDialog(QDialog, FORM_CLASS):
     def __init__(self, iface, parent=None):
         super().__init__(parent)
