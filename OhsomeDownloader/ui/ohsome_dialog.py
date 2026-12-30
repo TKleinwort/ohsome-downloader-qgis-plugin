@@ -1,13 +1,15 @@
 import os
 import json
+from pathlib import Path
 from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog
 from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsSettings
 from qgis.PyQt.QtCore import QDate, Qt
+from qgis.PyQt.QtGui import QPixmap
 from ..core.ohsome_download_manager import OhsomeDownloadManager
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "ohsome_dialog.ui"))
-
+logo_path = Path(__file__).resolve().parent.parent / "resources" / "img" / "ohsome-logo.svg"
 
 class OhsomeDialog(QDialog, FORM_CLASS):
     def __init__(self, iface, parent=None):
@@ -18,6 +20,7 @@ class OhsomeDialog(QDialog, FORM_CLASS):
         self.latest_timestamp = None
         self.show_latest_timestamp()
         self.get_topics()
+        self.LabelLogo.setPixmap(QPixmap(str(logo_path)))
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
         self.LabelLatestTimestamp.setText(
