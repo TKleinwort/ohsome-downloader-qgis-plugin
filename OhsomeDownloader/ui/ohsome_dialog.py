@@ -21,7 +21,7 @@ class OhsomeDialog(QDialog, FORM_CLASS):
 
         self.LineEditApiKey.setText(QgsSettings().value("ohsome/api_key", ""))
         self.LabelLatestTimestamp.setText(
-            f"Snapshot: latest timestamp is {self.latest_timestamp.replace('T', ' ').replace('Z', ' UTC')}"
+            f"{self.latest_timestamp.replace('T', ' ').replace('Z', ' UTC')}"
         )
         self.ExtentWidget.setMapCanvas(self.iface.mapCanvas())
         self.ExtentWidget.setOutputCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
